@@ -1,12 +1,30 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, Float, ForeignKey, Integer, JSON, String, Text, func
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    Enum,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Uuid
 
 from app.models.base import Base
-from app.models.enums import AssetType, ChangeStatus, ChangeType, Criticality, DependencyType, Environment
+from app.models.enums import (
+    AssetType,
+    ChangeStatus,
+    ChangeType,
+    Criticality,
+    DependencyType,
+    Environment,
+)
 
 
 class ChangeRequest(Base):

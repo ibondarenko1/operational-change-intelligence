@@ -1,13 +1,12 @@
 from collections.abc import Generator
 
 import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session
-
 from app.core.config import get_settings
 from app.db.session import get_db, get_engine
 from app.main import app
 from app.models.base import Base
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture
