@@ -4,16 +4,18 @@ import argparse
 import sys
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BACKEND_ROOT = PROJECT_ROOT / "backend"
 sys.path.insert(0, str(BACKEND_ROOT))
 
-from app.db.session import get_engine, get_session_factory  # noqa: E402
-from app.models.base import Base  # noqa: E402
-import app.models  # noqa: F401, E402
-from app.services.demo_assets import seed_demo_assets  # noqa: E402
-from app.services.historical_changes import DEFAULT_DEMO_DATA_PATH, seed_historical_changes  # noqa: E402
+import app.models  # noqa: F401
+from app.db.session import get_engine, get_session_factory
+from app.models.base import Base
+from app.services.demo_assets import seed_demo_assets
+from app.services.historical_changes import (
+    DEFAULT_DEMO_DATA_PATH,
+    seed_historical_changes,
+)
 
 
 def parse_args() -> argparse.Namespace:

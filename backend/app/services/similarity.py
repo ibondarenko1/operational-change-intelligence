@@ -1,6 +1,7 @@
 import re
 import uuid
 from dataclasses import dataclass
+from typing import ClassVar
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -8,7 +9,6 @@ from sqlalchemy.orm import Session
 from app.models.change import ChangeRequest, HistoricalChange
 from app.services.change_requests import get_change_request
 from app.services.demo_assets import get_demo_asset_context
-
 
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
 STOPWORDS = {
@@ -54,7 +54,7 @@ class SimilarHistoricalChange:
 
 
 class SimilarityService:
-    weights = {
+    weights: ClassVar[dict[str, float]] = {
         "environment": 0.18,
         "change_type": 0.22,
         "title_keywords": 0.14,

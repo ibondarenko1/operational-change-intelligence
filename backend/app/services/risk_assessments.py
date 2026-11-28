@@ -3,8 +3,13 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models.change import ChecklistItem, HistoricalChange, RiskAssessment, RiskFactor
-from app.services.change_requests import ChangeRequestNotFoundError, get_change_request
+from app.models.change import (
+    ChecklistItem,
+    HistoricalChange,
+    RiskAssessment,
+    RiskFactor,
+)
+from app.services.change_requests import get_change_request
 from app.services.demo_assets import attach_demo_assets_to_change, build_asset_context
 from app.services.impact_analysis import ImpactAnalysisResult, ImpactAnalysisService
 from app.services.risk_engine import RiskAssessmentResult, RiskEngine
@@ -56,10 +61,7 @@ def analyze_change_request(
 
 
 def get_change_assessment(db: Session, change_request_id: uuid.UUID) -> RiskAssessment:
-    try:
-        get_change_request(db, change_request_id)
-    except ChangeRequestNotFoundError:
-        raise
+    get_change_request(db, change_request_id)
 
     statement = (
         select(RiskAssessment)

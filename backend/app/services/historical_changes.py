@@ -31,7 +31,7 @@ def load_demo_records(path: Path = DEFAULT_DEMO_DATA_PATH) -> list[dict[str, Any
         records = json.load(file)
 
     if not isinstance(records, list):
-        raise ValueError("Demo data file must contain a JSON array")
+        raise TypeError("Demo data file must contain a JSON array")
 
     return records
 
@@ -49,7 +49,7 @@ def seed_historical_changes(
         record_id = uuid.UUID(record_data["id"])
         record_data["id"] = record_id
         if isinstance(record_data.get("created_at"), str):
-            record_data["created_at"] = datetime.fromisoformat(record_data["created_at"].replace("Z", "+00:00"))
+            record_data["created_at"] = datetime.fromisoformat(record_data["created_at"])
         _ensure_causal_chain_fields(record_data)
 
         existing = db.get(HistoricalChange, record_id)

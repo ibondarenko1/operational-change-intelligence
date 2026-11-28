@@ -5,12 +5,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+from app.db.session import get_engine
+from app.models.change import Asset, AssetDependency
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
-
-from app.db.session import get_engine
-from app.models.change import Asset, AssetDependency
 
 
 def _ignore_quickstart_files(_directory: str, names: list[str]) -> set[str]:

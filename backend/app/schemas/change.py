@@ -47,9 +47,12 @@ class ChangeRequestUpdate(BaseModel):
 
     @model_validator(mode="after")
     def validate_planned_dates(self) -> Self:
-        if self.planned_start is not None and self.planned_end is not None:
-            if self.planned_end < self.planned_start:
-                raise ValueError("planned_end cannot be earlier than planned_start")
+        if (
+            self.planned_start is not None
+            and self.planned_end is not None
+            and self.planned_end < self.planned_start
+        ):
+            raise ValueError("planned_end cannot be earlier than planned_start")
         return self
 
 

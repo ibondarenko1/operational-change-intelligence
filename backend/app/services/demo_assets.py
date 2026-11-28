@@ -31,7 +31,7 @@ def load_demo_asset_records(path: Path = DEFAULT_DEMO_ASSETS_PATH) -> list[dict[
     with path.open(encoding="utf-8") as file:
         records = json.load(file)
     if not isinstance(records, list):
-        raise ValueError("Demo assets file must contain a JSON array")
+        raise TypeError("Demo assets file must contain a JSON array")
     return records
 
 

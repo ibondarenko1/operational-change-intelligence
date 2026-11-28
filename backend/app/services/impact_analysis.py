@@ -10,7 +10,6 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models.change import Asset, AssetDependency, ChangeAsset, ChangeRequest
 
-
 DEFAULT_FAILURE_MODE_RULES_PATH = Path(__file__).resolve().parents[1] / "rules" / "failure_mode_rules.yaml"
 
 
@@ -279,9 +278,10 @@ class ImpactAnalysisService:
             conditions["authentication_method_any"],
         ):
             return False
-        if conditions.get("requires_exclusion") and self._has_confirmed_exclusion(asset, dependencies_by_source):
-            return False
-        return True
+        return not (
+            conditions.get("requires_exclusion")
+            and self._has_confirmed_exclusion(asset, dependencies_by_source)
+        )
 
     def _dependency_matches(
         self,
@@ -294,9 +294,7 @@ class ImpactAnalysisService:
         if not conditions:
             return True
 
-        change_text = " ".join(
-            [change_request.title, change_request.description, change_request.affected_scope]
-        ).lower()
+        change_text = f"{change_request.title} {change_request.description} {change_request.affected_scope}".lower()
         if conditions.get("change_text_any") and not any(
             str(keyword).lower() in change_text for keyword in conditions["change_text_any"]
         ):
@@ -313,13 +311,10 @@ class ImpactAnalysisService:
             if not dependency_types & {str(item) for item in conditions["has_dependency_type"]}:
                 return False
 
-        if conditions.get("supports_business_service") and not self._business_services_for_asset(
-            asset,
-            dependencies_by_source,
-        ):
-            return False
-
-        return True
+        return not (
+            conditions.get("supports_business_service")
+            and not self._business_services_for_asset(asset, dependencies_by_source)
+        )
 
     def _failure_mode_payload(
         self,
@@ -338,8 +333,11 @@ class ImpactAnalysisService:
             for dependency in related_dependencies[:4]
         )
         evidence_parts = [
-            f"{asset.name}: type={self._value(asset.asset_type)}, auth={asset.authentication_method or 'none'}, "
-            f"legacy={asset.is_legacy}, criticality={self._value(asset.criticality)}"
+            (
+                f"{asset.name}: type={self._value(asset.asset_type)}, "
+                f"auth={asset.authentication_method or 'none'}, "
+                f"legacy={asset.is_legacy}, criticality={self._value(asset.criticality)}"
+            )
         ]
         if dependency_evidence:
             evidence_parts.append(dependency_evidence)

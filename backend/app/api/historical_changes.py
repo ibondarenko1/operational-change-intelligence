@@ -18,7 +18,7 @@ def get_historical_changes(
     outcome: str | None = None,
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> list[HistoricalChangeResponse]:
     return list_historical_changes(
         db,
