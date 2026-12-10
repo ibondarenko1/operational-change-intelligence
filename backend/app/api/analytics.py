@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
 def get_root_cause_analytics(
     environment: Environment | None = None,
     change_type: ChangeType | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> list[RootCauseAnalyticsResponse]:
     return AnalyticsService().get_root_causes(db, environment=environment, change_type=change_type)
 
@@ -27,7 +27,7 @@ def get_root_cause_analytics(
 def get_change_type_analytics(
     environment: Environment | None = None,
     change_type: ChangeType | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> list[ChangeTypeAnalyticsResponse]:
     return AnalyticsService().get_change_types(db, environment=environment, change_type=change_type)
 
@@ -36,7 +36,7 @@ def get_change_type_analytics(
 def get_failure_patterns(
     environment: Environment | None = None,
     change_type: ChangeType | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> list[FailurePatternResponse]:
     return AnalyticsService().get_failure_patterns(db, environment=environment, change_type=change_type)
 
@@ -45,6 +45,6 @@ def get_failure_patterns(
 def get_summary(
     environment: Environment | None = None,
     change_type: ChangeType | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db),  # noqa: B008
 ) -> AnalyticsSummaryResponse:
     return AnalyticsService().get_summary(db, environment=environment, change_type=change_type)

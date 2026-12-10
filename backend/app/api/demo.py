@@ -23,7 +23,7 @@ class SeedDemoResponse(BaseModel):
 
 
 @router.post("/seed", response_model=SeedDemoResponse)
-def seed_demo_data(db: Session = Depends(get_db)) -> SeedDemoResponse:
+def seed_demo_data(db: Session = Depends(get_db)) -> SeedDemoResponse:  # noqa: B008
     if not get_settings().demo_mode:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

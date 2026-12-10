@@ -1,12 +1,11 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
-
 from app.core.config import get_settings
 from app.db.session import get_engine
 from app.models.change import RiskAssessment, RiskFactor
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 
 def high_risk_change_payload() -> dict:

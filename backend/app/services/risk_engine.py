@@ -9,7 +9,6 @@ import yaml
 from app.models.change import ChangeRequest, HistoricalChange
 from app.services.similarity import SimilarHistoricalChange, SimilarityService
 
-
 DEFAULT_RULES_PATH = Path(__file__).resolve().parents[1] / "rules" / "change_risk_rules.yaml"
 FORMULA = "score = min(100, sum(min(category_cap, max(0, sum(points by category)))))"
 

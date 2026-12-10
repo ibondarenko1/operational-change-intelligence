@@ -6,7 +6,6 @@ from app.models.enums import ChangeStatus, ChangeType, Environment
 from app.services.risk_engine import RiskEngine
 from app.services.similarity import SimilarityService
 
-
 CONTRACTORS_FAILURE_ID = UUID("00000000-0000-4000-8000-000000000002")
 
 
